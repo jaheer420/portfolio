@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Abdul Jaheer | Seamless Portfolio</title>
+
+    <!-- ✅ TAILWIND CSS (LOAD ONCE, GLOBAL) -->
+    <!-- This MUST be in index.html and NEVER loaded dynamically -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- ✅ GLOBAL STYLES -->
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="overflow-hidden bg-black text-white">
+
+    <!-- ============================= -->
+    <!-- MAIN APP CONTAINER -->
+    <!-- Sections are injected here -->
+    <!-- ============================= -->
+    <div id="app-container"></div>
+
+    <!-- ============================= -->
+    <!-- LOADING OVERLAY -->
+    <!-- ============================= -->
+    <div id="loading-overlay" class="fixed inset-0 z-50 flex items-center justify-center bg-black">
+        <div class="loader"></div>
+    </div>
+
+    <!-- ============================= -->
+    <!-- CORE LOGIC -->
+    <!-- ============================= -->
+    <script src="loadSections.js"></script>
+
+</body>
+</html>

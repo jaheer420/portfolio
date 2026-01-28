@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Projects | Abdul Jaheer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+    <style>
+        :root {
+            --yellow: #facc15;
+            --yellow-dark: #fbbf24;
+            --dark: #1f2933;
+            --dark-soft: #2b343c;
+            --white: #ffffff;
+            --muted: rgba(255, 255, 255, 0.7);
+            --accent: #f97316;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Inter", sans-serif;
+            background: var(--yellow);
+            color: var(--dark);
+        }
+
+        /* ---------- LAYOUT ---------- */
+
+        .page {
+            max-width: 1400px;
+            margin: auto;
+            padding: 5rem 3rem;
+        }
+
+        /* ---------- HEADER ---------- */
+
+        .section-header {
+            margin-bottom: 5rem;
+        }
+
+        .section-header span {
+            display: block;
+            font-size: 0.85rem;
+            letter-spacing: 4px;
+            font-weight: 700;
+            opacity: 0.7;
+            margin-bottom: 1rem;
+        }
+
+        .section-header h1 {
+            font-size: clamp(3rem, 6vw, 4.5rem);
+            font-weight: 900;
+            line-height: 1.05;
+            text-transform: uppercase;
+        }
+
+        /* ---------- PROJECT LIST ---------- */
+
+        .projects {
+            display: flex;
+            flex-direction: column;
+            gap: 3.5rem;
+        }
+
+        .project {
+            background: var(--dark);
+            color: var(--white);
+            border-radius: 28px;
+            padding: 3rem;
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 3rem;
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.25);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .project:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 60px 120px rgba(0, 0, 0, 0.35);
+        }
+
+        /* ---------- LEFT BLOCK ---------- */
+
+        .project-meta {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(249, 115, 22, 0.15);
+            color: var(--accent);
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            width: fit-content;
+            margin-bottom: 1.5rem;
+        }
+
+        .project-meta h2 {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .project-meta i {
+            font-size: 2.2rem;
+            opacity: 0.25;
+            margin-top: auto;
+        }
+
+        /* ---------- RIGHT BLOCK ---------- */
+
+        .project-content p {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: var(--muted);
+            margin-bottom: 2rem;
+            max-width: 600px;
+        }
+
+        .tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 2rem;
+        }
+
+        .tech span {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 0.45rem 0.9rem;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .tech i {
+            color: var(--accent);
+        }
+
+        .actions a {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: var(--white);
+            color: var(--dark);
+            padding: 0.9rem 1.8rem;
+            border-radius: 14px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .actions a:hover {
+            background: var(--accent);
+            color: var(--white);
+        }
+
+        /* ---------- RESPONSIVE ---------- */
+
+        @media (max-width: 900px) {
+            .project {
+                grid-template-columns: 1fr;
+            }
+
+            .project-meta i {
+                display: none;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .page {
+                padding: 3rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="page">
+
+        <header class="section-header">
+            <span>SELECTED WORKS</span>
+            <h1>Featured<br>Projects</h1>
+        </header>
+
+        <section class="projects">
+
+            <!-- Project 1 -->
+            <article class="project">
+                <div class="project-meta">
+                    <div>
+                        <span class="badge">COLLEGE PROJECT</span>
+                        <h2>Online Bike Store</h2>
+                    </div>
+                    <i class="fa-solid fa-bicycle"></i>
+                </div>
+
+                <div class="project-content">
+                    <p>
+                        Users browse and order bikes online with dynamic price calculation
+                        and a secure payment workflow.
+                    </p>
+
+                    <div class="tech">
+                        <span><i class="fa-brands fa-html5"></i> HTML</span>
+                        <span><i class="fa-brands fa-css3-alt"></i> CSS</span>
+                        <span><i class="fa-brands fa-js"></i> JS</span>
+                        <span><i class="fa-brands fa-php"></i> PHP</span>
+                        <span><i class="fa-solid fa-database"></i> MySQL</span>
+                    </div>
+
+                    <div class="actions">
+                        <a href="https://github.com/jaheer420/bikes" target="_blank">
+                            <i class="fa-brands fa-github"></i> View Code
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Project 2 -->
+            <article class="project">
+                <div class="project-meta">
+                    <div>
+                        <span class="badge">FREELANCE PROJECT</span>
+                        <h2>Applicant Shortlisting</h2>
+                    </div>
+                    <i class="fa-solid fa-user-check"></i>
+                </div>
+
+                <div class="project-content">
+                    <p>
+                        HR teams shortlist resumes online while applicants easily upload
+                        their personal and professional details.
+                    </p>
+
+                    <div class="tech">
+                        <span><i class="fa-brands fa-html5"></i> HTML</span>
+                        <span><i class="fa-brands fa-css3-alt"></i> CSS</span>
+                        <span><i class="fa-brands fa-js"></i> JS</span>
+                        <span><i class="fa-brands fa-php"></i> PHP</span>
+                        <span><i class="fa-solid fa-database"></i> MySQL</span>
+                    </div>
+
+                    <div class="actions">
+                        <a href="https://github.com/jaheer420/Spheroid-Draft" target="_blank">
+                            <i class="fa-brands fa-github"></i> View Code
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Project 3 -->
+            <article class="project">
+                <div class="project-meta">
+                    <div>
+                        <span class="badge">FULL-STACK PROJECT</span>
+                        <h2>Food & Fitness Tracker</h2>
+                    </div>
+                    <i class="fa-solid fa-heart-pulse"></i>
+                </div>
+
+                <div class="project-content">
+                    <p>
+                        A smart system that recommends food based on target calories,
+                        tracks macros, and analyzes workout impact.
+                    </p>
+
+                    <div class="tech">
+                        <span><i class="fa-brands fa-react"></i> React</span>
+                        <span><i class="fa-brands fa-python"></i> Python</span>
+                        <span><i class="fa-solid fa-flask"></i> Flask</span>
+                        <span><i class="fa-solid fa-database"></i> MySQL</span>
+                    </div>
+
+                    <div class="actions">
+                        <a href="https://github.com/jaheer420/new-physique-needs" target="_blank">
+                            <i class="fa-brands fa-github"></i> View Code
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>

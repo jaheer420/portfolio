@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | Portfolio</title>
+    <!-- Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- COPYING VARIABLES FROM PROJECTS.HTML FOR CONSISTENCY --- */
+        :root {
+            --yellow-main: #FFC805;
+            --yellow-dark: #EAB308;
+            --charcoal: #1A1A1A;
+            --grey-dark: #2A2A2A;
+            --grey-light: #404040;
+            --white: #FFFFFF;
+            --accent-orange: #FF5E1A;
+            --text-muted: #A3A3A3;
+
+            --radius-lg: 12px;
+            --radius-xl: 24px;
+        }
+
+        /* --- RESET --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--yellow-main);
+            color: var(--charcoal);
+            font-family: 'Space Grotesk', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            /* Center Vertically */
+            justify-content: center;
+            padding: 2rem;
+            /* Editorial border framing */
+            border: 10px solid var(--charcoal);
+        }
+
+        /* --- LAYOUT GRID --- */
+        .contact-container {
+            width: 100%;
+            max-width: 1100px;
+            background: var(--charcoal);
+            border-radius: var(--radius-xl);
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            /* Split: Left Info | Right Grid */
+            overflow: hidden;
+            box-shadow: 20px 20px 0px rgba(0, 0, 0, 0.1);
+            opacity: 0;
+            transform: translateY(30px);
+            animation: containerEntrance 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+        }
+
+        /* --- LEFT PANEL (Yellow) --- */
+        .info-panel {
+            background: var(--yellow-main);
+            padding: 4rem 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        /* Subtle Pattern */
+        .info-panel::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(var(--charcoal) 1px, transparent 1px);
+            background-size: 20px 20px;
+            opacity: 0.05;
+            pointer-events: none;
+        }
+
+        .header-group h2 {
+            font-family: 'Syne', sans-serif;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .header-group h2::after {
+            content: '';
+            height: 2px;
+            flex-grow: 1;
+            background: var(--charcoal);
+        }
+
+        .main-headline {
+            font-family: 'Syne', sans-serif;
+            font-size: 3.5rem;
+            line-height: 0.95;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+        }
+
+        .intro-text {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            max-width: 90%;
+            font-weight: 500;
+        }
+
+        .status-badge {
+            margin-top: auto;
+            padding-top: 3rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+
+        .status-dot {
+            width: 12px;
+            height: 12px;
+            background: #22c55e;
+            /* Green */
+            border-radius: 50%;
+            box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.2);
+            animation: pulse 2s infinite;
+        }
+
+        /* --- RIGHT PANEL (Dark) --- */
+        .links-panel {
+            padding: 4rem;
+            background: var(--charcoal);
+            color: var(--white);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        /* Grid of Contact Cards */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        /* Span full width for Email */
+        .contact-item.full-width {
+            grid-column: span 2;
+        }
+
+        .contact-item {
+            background: var(--grey-dark);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 2rem;
+            border-radius: var(--radius-lg);
+            text-decoration: none;
+            color: var(--white);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 160px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-item:hover {
+            background: var(--grey-light);
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .contact-icon {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--yellow-main);
+            transition: transform 0.3s ease;
+        }
+
+        .contact-item:hover .contact-icon {
+            transform: scale(1.1);
+            color: var(--accent-orange);
+        }
+
+        .contact-label {
+            font-family: 'Syne', sans-serif;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.5;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-value {
+            font-size: 1.1rem;
+            font-weight: 600;
+            word-break: break-all;
+            /* Safety for long emails */
+        }
+
+        .arrow-indicator {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            opacity: 0;
+            transform: translateX(-10px);
+            transition: all 0.3s ease;
+            color: var(--yellow-main);
+        }
+
+        .contact-item:hover .arrow-indicator {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes containerEntrance {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.4);
+            }
+
+            70% {
+                box-shadow: 0 0 0 10px rgba(34, 197, 94, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+            }
+        }
+
+        /* Staggered Entrance for Items */
+        .contact-item {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: itemFadeIn 0.5s ease forwards;
+        }
+
+        .contact-item:nth-child(1) {
+            animation-delay: 0.3s;
+        }
+
+        .contact-item:nth-child(2) {
+            animation-delay: 0.4s;
+        }
+
+        .contact-item:nth-child(3) {
+            animation-delay: 0.5s;
+        }
+
+        .contact-item:nth-child(4) {
+            animation-delay: 0.6s;
+        }
+
+        .contact-item:nth-child(5) {
+            animation-delay: 0.7s;
+        }
+
+        @keyframes itemFadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 900px) {
+            .contact-container {
+                grid-template-columns: 1fr;
+                max-width: 600px;
+            }
+
+            .info-panel {
+                padding: 3rem 2rem;
+            }
+
+            .links-panel {
+                padding: 2rem;
+            }
+
+            .main-headline {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 500px) {
+            body {
+                padding: 1rem;
+                border-width: 5px;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-item.full-width {
+                grid-column: span 1;
+            }
+
+            .contact-item {
+                min-height: auto;
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="contact-container">
+
+        <!-- Left Panel: Introduction -->
+        <section class="info-panel">
+            <div class="content-top">
+                <div class="header-group">
+                    <h2>Get in Touch</h2>
+                </div>
+                <h1 class="main-headline">Let's Build<br>Something<br>Great.</h1>
+                <p class="intro-text">
+                    I'm currently available for freelance projects and open to full-time opportunities.
+                    Whether you have a question or just want to say hi, I'll try my best to get back to you!
+                </p>
+            </div>
+
+            <div class="status-badge">
+                <div class="status-dot"></div>
+                <span>Available for work</span>
+            </div>
+        </section>
+
+        <!-- Right Panel: Contact Grid -->
+        <section class="links-panel">
+            <div class="contact-grid">
+
+                <!-- 1. Email (Full Width) -->
+                <a href="mailto:abduljaheer142@gmail.com" class="contact-item full-width">
+                    <i class="fa-regular fa-envelope contact-icon"></i>
+                    <div>
+                        <div class="contact-label">Email Address</div>
+                        <div class="contact-value">abduljaheer142@gmail.com</div>
+                    </div>
+                    <i class="fa-solid fa-arrow-right-long arrow-indicator"></i>
+                </a>
+
+                <!-- 2. Phone -->
+                <a href="tel:+916369697149" class="contact-item">
+                    <i class="fa-solid fa-phone contact-icon"></i>
+                    <div>
+                        <div class="contact-label">Phone</div>
+                        <div class="contact-value">6369697149</div>
+                    </div>
+                </a>
+
+                <!-- 3. WhatsApp -->
+                <a href="https://wa.me/916369697149" target="_blank" class="contact-item">
+                    <i class="fa-brands fa-whatsapp contact-icon"></i>
+                    <div>
+                        <div class="contact-label">WhatsApp</div>
+                        <div class="contact-value">Chat Now</div>
+                    </div>
+                </a>
+
+                <!-- 4. LinkedIn -->
+                <a href="https://www.linkedin.com/in/abduljaheer142" target="_blank" class="contact-item">
+                    <i class="fa-brands fa-linkedin-in contact-icon"></i>
+                    <div>
+                        <div class="contact-label">LinkedIn</div>
+                        <div class="contact-value">/in/abduljaheer142</div>
+                    </div>
+                </a>
+
+                <!-- 5. GitHub -->
+                <a href="https://github.com/jaheer420" target="_blank" class="contact-item">
+                    <i class="fa-brands fa-github contact-icon"></i>
+                    <div>
+                        <div class="contact-label">GitHub</div>
+                        <div class="contact-value">@jaheer420</div>
+                    </div>
+                </a>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Simple JS validation/logging if needed, currently pure CSS animations -->
+    <script>
+        console.log("Contact section loaded successfully.");
+    </script>
+</body>
+
+</html>

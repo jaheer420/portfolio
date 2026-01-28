@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Abdul Jaheer – Portfolio</title>
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        brand: {
+                            yellow: '#facc15'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            background: #fff;
+            overflow-x: hidden;
+            font-family: Inter, sans-serif;
+        }
+
+        .name-gradient {
+            background-image: linear-gradient(to right, #facc15, #fde047, #facc15);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: black;
+            transition: 0.3s;
+        }
+
+        .name-gradient:hover {
+            color: transparent;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+
+<body>
+
+<section class="min-h-screen flex items-center justify-center px-6 md:px-16">
+    <div class="max-w-7xl w-full flex flex-col md:flex-row items-center justify-between gap-16">
+
+        <!-- LEFT -->
+        <div class="space-y-6">
+            <div class="inline-block bg-brand-yellow px-4 py-2 -rotate-1">
+                <span class="font-bold uppercase tracking-widest">Hello, I am</span>
+            </div>
+
+            <h1 class="name-gradient text-6xl md:text-8xl font-black leading-none">
+                ABDUL<br>JAHEER
+            </h1>
+
+            <p class="text-xl max-w-md text-gray-800">
+                Creative <span class="bg-brand-yellow bg-opacity-30">Developer</span> & UI Designer crafting
+                high-end digital experiences.
+            </p>
+
+            <a href="ai.html"
+               class="inline-flex items-center gap-2 bg-black text-white px-8 py-4 font-bold border-2 border-black hover:bg-brand-yellow hover:text-black transition">
+                View My Work →
+            </a>
+        </div>
+
+        <!-- RIGHT -->
+        <div class="relative">
+            <div class="w-[350px] h-[350px] md:w-[450px] md:h-[450px] rounded-full border-[12px] border-black bg-brand-yellow overflow-hidden">
+                <img id="profile-image"
+                     src="profile_cutout_1768975874484.png"
+                     class="w-full h-full object-cover object-top transition-transform duration-700 hover:scale-105">
+            </div>
+
+            <div class="flex gap-4 justify-center mt-6">
+                <button id="prev-btn" class="w-14 h-14 border-4 border-black rounded-full">‹</button>
+                <button id="next-btn" class="w-14 h-14 border-4 border-black rounded-full">›</button>
+            </div>
+
+            <div class="absolute bottom-8 right-8 bg-white border-4 border-black px-6 py-3 rounded-full font-bold hidden md:block">
+                ★ Available for hire
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<script>
+    const images = [
+        "profile_cutout_1768975874484.png",
+        "profile_cutout_2_1768978527432.png",
+        "profile_cutout_3_1768978558877.png"
+    ];
+
+    let index = 0;
+    const img = document.getElementById("profile-image");
+
+    document.getElementById("next-btn").onclick = () => {
+        index = (index + 1) % images.length;
+        img.src = images[index];
+    };
+
+    document.getElementById("prev-btn").onclick = () => {
+        index = (index - 1 + images.length) % images.length;
+        img.src = images[index];
+    };
+</script>
+
+</body>
+</html>

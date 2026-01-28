@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Me | Creative Developer</title>
+    <!-- Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- VARIABLES --- */
+        :root {
+            --bg-color: #FAFAFA;
+            /* Soft White */
+            --text-heading: #111827;
+            /* Almost Black */
+            --text-body: #4B5563;
+            /* Dark Grey */
+            --accent-primary: #0F766E;
+            /* Teal */
+            --accent-glow: #2DD4BF;
+            /* Bright Teal */
+            --blue-accent: #3B82F6;
+            /* Tech Blue */
+
+            --glass-panel: rgba(255, 255, 255, 0.85);
+            --shadow-soft: 0 20px 40px -10px rgba(0, 0, 0, 0.05);
+        }
+
+        /* --- RESET --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-heading);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            /* Subtle Mesh Gradient Background */
+            background-image:
+                radial-gradient(at 100% 0%, rgba(45, 212, 191, 0.1) 0px, transparent 50%),
+                radial-gradient(at 0% 100%, rgba(59, 130, 246, 0.1) 0px, transparent 50%);
+            min-height: 100vh;
+        }
+
+        /* --- LAYOUT --- */
+        .wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 100vh;
+            width: 100%;
+        }
+
+        /* --- LEFT: ANIMATION CANVAS --- */
+        .visual-container {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            background: #F0F2F5;
+            /* Slight contrast for character container */
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            /* Simulation via JS, but good fallback */
+        }
+
+        /* Loading Indicator */
+        .loader {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            color: var(--accent-primary);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            transition: opacity 0.5s;
+            z-index: 10;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid rgba(15, 118, 110, 0.2);
+            border-top-color: var(--accent-primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* --- RIGHT: CONTENT --- */
+        .content-container {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 4rem 6rem;
+            position: relative;
+        }
+
+        .content-wrapper {
+            max-width: 600px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: slideUp 1s ease-out 0.5s forwards;
+        }
+
+        /* LABELS */
+        .section-tag {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent-primary);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-tag::before {
+            content: '';
+            width: 30px;
+            height: 2px;
+            background: var(--accent-primary);
+        }
+
+        /* HEADINGS */
+        h1.name {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 4rem;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, var(--text-heading), #4B5563);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .role {
+            font-size: 1.5rem;
+            font-weight: 500;
+            color: var(--blue-accent);
+            margin-bottom: 2rem;
+            display: block;
+        }
+
+        /* TEXT */
+        p.bio {
+            font-size: 1.125rem;
+            line-height: 1.7;
+            color: var(--text-body);
+            margin-bottom: 3rem;
+        }
+
+        /* HIGHLIGHTS GRID */
+        .highlights {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .highlight-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .icon-box {
+            width: 48px;
+            height: 48px;
+            background: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            color: var(--accent-primary);
+            box-shadow: 0 10px 25px -5px rgba(15, 118, 110, 0.15);
+            flex-shrink: 0;
+            transition: transform 0.3s;
+        }
+
+        .highlight-item:hover .icon-box {
+            transform: translateY(-5px);
+            color: var(--blue-accent);
+        }
+
+        .highlight-text h3 {
+            font-weight: 600;
+            font-size: 1rem;
+            margin-bottom: 0.25rem;
+            color: var(--text-heading);
+        }
+
+        .highlight-text p {
+            font-size: 0.9rem;
+            color: var(--text-body);
+            line-height: 1.4;
+        }
+
+        /* --- RESPONSIVE RESPONSIVENESS --- */
+        @media (max-width: 1024px) {
+            .wrapper {
+                grid-template-columns: 1fr;
+                grid-template-rows: 50vh auto;
+            }
+
+            .visual-container {
+                height: 50vh;
+            }
+
+            .content-container {
+                padding: 4rem 3rem;
+            }
+
+            h1.name {
+                font-size: 3rem;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .content-container {
+                padding: 3rem 1.5rem;
+            }
+
+            .highlights {
+                grid-template-columns: 1fr;
+            }
+
+            h1.name {
+                font-size: 2.5rem;
+            }
+
+            .role {
+                font-size: 1.2rem;
+            }
+
+            .visual-container {
+                height: 45vh;
+            }
+        }
+
+        /* Animations */
+        @keyframes slideUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="wrapper">
+
+        <!-- LEFT: CHARACTER ANIMATION -->
+        <section class="visual-container">
+            <div id="loader" class="loader">
+                <div class="spinner"></div>
+                <span>Loading Character...</span>
+            </div>
+            <canvas id="charCanvas"></canvas>
+        </section>
+
+        <!-- RIGHT: ABOUT ME CONTENT -->
+        <section class="content-container">
+            <div class="content-wrapper">
+
+                <div class="section-tag">About Me</div>
+
+                <h1 class="name">Abdul Jaheer</h1>
+                <span class="role">Frontend Developer & Designer</span>
+
+                <p class="bio">
+                    I build accessible, pixel-perfect, and performant web experiences.
+                    Blending technical expertise in full-stack development with a passion for
+                    cinematic UI/UX, I create digital products that feel alive.
+                    Currently exploring the intersection of AI, WebGL, and human-centric design.
+                </p>
+
+                <div class="highlights">
+
+                    <!-- 1 -->
+                    <div class="highlight-item">
+                        <div class="icon-box"><i class="fa-solid fa-code"></i></div>
+                        <div class="highlight-text">
+                            <h3>Clean Code</h3>
+                            <p>Scalable, maintainable, and modern architecture.</p>
+                        </div>
+                    </div>
+
+                    <!-- 2 -->
+                    <div class="highlight-item">
+                        <div class="icon-box"><i class="fa-solid fa-layer-group"></i></div>
+                        <div class="highlight-text">
+                            <h3>UI/UX Design</h3>
+                            <p>Intuitive interfaces with premium aesthetics.</p>
+                        </div>
+                    </div>
+
+                    <!-- 3 -->
+                    <div class="highlight-item">
+                        <div class="icon-box"><i class="fa-solid fa-rocket"></i></div>
+                        <div class="highlight-text">
+                            <h3>Performance</h3>
+                            <p>Optimized for speed and SEO rankings.</p>
+                        </div>
+                    </div>
+
+                    <!-- 4 -->
+                    <div class="highlight-item">
+                        <div class="icon-box"><i class="fa-solid fa-brain"></i></div>
+                        <div class="highlight-text">
+                            <h3>Motion & AI</h3>
+                            <p>Integrating animations and intelligent features.</p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+    </div>
+
+    <!-- ANIMATION SCRIPT -->
+    <script>
+        const canvas = document.getElementById('charCanvas');
+        const ctx = canvas.getContext('2d');
+        const loader = document.getElementById('loader');
+
+        // --- CONFIGURATION ---
+        const CONFIG = {
+            folder: 'ab/', // Path to images
+            prefix: 'Whisk_gtn3mdomzwm0qjm00cz3iwotu2nlrtl2m2yz0ym (1)_',
+            ext: '.jpg',
+            count: 79,     // 000 to 079 based on file check
+            fps: 24
+        };
+
+        let images = [];
+        let imagesLoaded = 0;
+        let currentFrame = 0;
+        let lastTime = 0;
+        const frameInterval = 1000 / CONFIG.fps;
+
+        // --- PRELOADER ---
+        function pad(num, size) {
+            let s = "000" + num;
+            return s.substr(s.length - size);
+        }
+
+        function preloadImages() {
+            for (let i = 0; i <= CONFIG.count; i++) {
+                const img = new Image();
+                // Construct filename: prefix + padded index + extension
+                // e.g. ..._000.jpg, ..._015.jpg
+                const filename = `${CONFIG.folder}${CONFIG.prefix}${pad(i, 3)}${CONFIG.ext}`;
+
+                img.src = filename;
+                img.onload = () => {
+                    imagesLoaded++;
+                    if (imagesLoaded === CONFIG.count + 1) {
+                        startAnimation();
+                    }
+                };
+                img.onerror = () => {
+                    console.error(`Failed to load: ${filename}`);
+                    // Continue anyway to avoid hanging
+                    imagesLoaded++;
+                    if (imagesLoaded === CONFIG.count + 1) startAnimation();
+                };
+                images[i] = img;
+            }
+        }
+
+        // --- CANVAS SIZING ---
+        function resizeCanvas() {
+            canvas.width = canvas.parentElement.clientWidth;
+            canvas.height = canvas.parentElement.clientHeight;
+            drawFrame(currentFrame); // Redraw immediately on resize
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+
+        // --- DRAWING LOGIC ---
+        function drawFrame(frameIndex) {
+            if (!images[frameIndex] || !images[frameIndex].complete) return;
+
+            const img = images[frameIndex];
+
+            // Clear
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // "Contain" Logic (Preserve Aspect Ratio)
+            const cw = canvas.width;
+            const ch = canvas.height;
+            const iw = img.width;
+            const ih = img.height;
+
+            // Calculate scale to fit "contain"
+            const scale = Math.min(cw / iw, ch / ih) * 0.9; // 0.9 scale to leave some breathing room
+
+            const dw = iw * scale;
+            const dh = ih * scale;
+            const dx = (cw - dw) / 2;
+            const dy = (ch - dh) / 2; // Center Vertically
+
+            // Draw
+            ctx.drawImage(img, dx, dy, dw, dh);
+        }
+
+        function animate(timestamp) {
+            if (!lastTime) lastTime = timestamp;
+            const deltaTime = timestamp - lastTime;
+
+            if (deltaTime > frameInterval) {
+                drawFrame(currentFrame);
+                currentFrame = (currentFrame + 1) % (CONFIG.count + 1); // Loop
+                lastTime = timestamp - (deltaTime % frameInterval);
+            }
+
+            requestAnimationFrame(animate);
+        }
+
+        function startAnimation() {
+            // Hide Loader
+            loader.style.opacity = '0';
+            setTimeout(() => loader.style.display = 'none', 500);
+
+            // Init Canvas
+            resizeCanvas();
+
+            // Start Loop
+            requestAnimationFrame(animate);
+        }
+
+        // --- INIT ---
+        document.addEventListener('DOMContentLoaded', () => {
+            preloadImages();
+        });
+
+    </script>
+</body>
+
+</html>
